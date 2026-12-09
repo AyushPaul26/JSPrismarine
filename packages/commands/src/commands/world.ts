@@ -665,7 +665,7 @@ const setBlock = (context: Context, statesKey: string | undefined, mode: string)
         blockAt(context, 'block', statesKey),
         mode === 'destroy' ? 'destroy' : mode === 'keep' ? 'keep' : 'replace'
     );
-    return report(current, placed ? 1 : 0, 'Placed the block');
+    return report(current, placed ? 1 : 0, placed ? 'Placed the block' : 'Could not set the block');
 };
 
 /**

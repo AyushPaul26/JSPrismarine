@@ -758,6 +758,20 @@ describe('the world commands', () => {
         expect(results).toEqual([1]);
     });
 
+    it('/setblock reports a failure when the block did not change', () => {
+        const feedback: string[] = [];
+        const errors: string[] = [];
+        const { results } = run(
+            'setblock ~ ~1 ~ minecraft:air',
+            { world: { setBlock: () => false } },
+            { feedback, errors }
+        );
+
+        expect(results).toEqual([0]);
+        expect(feedback).toEqual([]);
+        expect(errors).toEqual(['Could not set the block']);
+    });
+
     it('/setblock reads a Bedrock block state list', () => {
         const placed: unknown[] = [];
         run('setblock 0 0 0 minecraft:stone_stairs ["weirdo_direction"=2,"upside_down_bit"=true] keep', {
